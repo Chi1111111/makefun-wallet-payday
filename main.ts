@@ -9,4 +9,7 @@ mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
 writeFileSync(outPath, entry);
 if (readFileSync(outPath, "utf8") !== entry) throw new Error("Read-back verification failed");
+if (entry.length > 200) throw new Error("Wallet line exceeds 200 characters");
+if (entry.includes("\n")) throw new Error("Wallet line must stay on one line");
+console.log(`Wallet line ready at ${entry.length} characters`);
 console.log(entry);
